@@ -95,6 +95,11 @@
     .download-meta span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; color: #d8c0ff; font-size: 10px; letter-spacing: .04em; }
     .download-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: 0 0 auto; }
     .download-note { margin: 13px 3px 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .loader-card { margin-top: 18px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(120deg, rgba(44, 29, 65, .92), rgba(20, 15, 29, .96)); }
+    .loader-code { display: block; overflow-x: auto; white-space: pre; margin: 15px 0; padding: 17px; border-radius: 10px; border: 1px solid var(--line); background: #0c0912; color: #dfc8ff; font: 12px/1.7 Consolas, Monaco, monospace; }
+    .loader-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .copy-status { color: #c9a7ff; font-size: 12px; min-height: 18px; }
+    .loader-warning { margin-top: 13px; color: var(--muted); font-size: 11px; line-height: 1.7; }
 
     .updates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .update { padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
@@ -116,6 +121,7 @@
       .about-box, .download-card { align-items: flex-start; flex-direction: column; }
       .download-actions { width: 100%; }
       .download-actions .btn { flex: 1 1 auto; }
+      .loader-actions .btn { flex: 1 1 auto; }
       section { padding-top: 52px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
@@ -130,6 +136,7 @@
         <a href="#project">Project</a>
         <a href="#updates">Updates</a>
         <a href="#downloads">Downloads</a>
+        <a href="#loader">Loader</a>
         <a class="nav-github" href="https://github.com/F1ldych/arwen-menu-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
@@ -195,6 +202,24 @@
       <p class="download-note">For development and testing in your own Roblox experience. The downloaded file is a ModuleScript source, not a standalone external executor loader.</p>
     </section>
 
+
+    <section id="loader">
+      <div class="section-heading">
+        <h2>EXTERNAL LOADER</h2>
+        <p>One-line launcher for the hosted ARWEN source.</p>
+      </div>
+      <div class="loader-card">
+        <h3>ARWEN MENU V5.0 · LOADSTRING</h3>
+        <p class="download-note">This is an external-executor style loader, not a Roblox Studio LocalScript. The hosted source currently returns a function, so the loader invokes it after loading.</p>
+        <pre class="loader-code"><code id="arwen-loader-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/F1ldych/arwen-menu-site/main/ArwenMenu.lua"))()()</code></pre>
+        <div class="loader-actions">
+          <button class="btn btn-primary" id="copy-arwen-loader" type="button">COPY LOADSTRING</button>
+          <a class="btn btn-secondary" href="https://raw.githubusercontent.com/F1ldych/arwen-menu-site/main/ArwenMenu.lua" target="_blank" rel="noopener noreferrer">View hosted source ↗</a>
+          <span class="copy-status" id="copy-arwen-status" aria-live="polite"></span>
+        </div>
+        <p class="loader-warning">Use only in a game and environment you own or are authorized to test. External executors are not supported by Roblox; review the remote source before running it because the hosted file can change.</p>
+      </div>
+    </section>
     <section id="updates">
       <div class="section-heading"><h2>UPDATES & CHANGELOG</h2><p>Project development notes.</p></div>
       <div class="updates">
@@ -207,5 +232,24 @@
   <footer class="footer">
     <div class="container footer-inner"><div><strong>ARWEN</strong> · Roblox Development Project</div><div>© 2026 ARWEN Project</div></div>
   </footer>
+
+  <script>
+    (function () {
+      const copyButton = document.getElementById("copy-arwen-loader");
+      const codeElement = document.getElementById("arwen-loader-code");
+      const status = document.getElementById("copy-arwen-status");
+      if (!copyButton || !codeElement || !status) return;
+      copyButton.addEventListener("click", async function () {
+        const code = codeElement.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(code);
+          status.textContent = "Copied to clipboard!";
+          copyButton.textContent = "COPIED ✓";
+        } catch (error) {
+          status.textContent = "Select the code and copy it with Ctrl+C.";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
