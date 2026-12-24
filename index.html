@@ -87,6 +87,15 @@
     .about-box h3 { margin: 0 0 8px; }
     .about-box p { max-width: 690px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
     .version-pill { flex: 0 0 auto; padding: 9px 12px; border-radius: 100px; color: #d9c0ff; border: 1px solid var(--line); background: rgba(167, 107, 255, .08); font-size: 11px; letter-spacing: .08em; }
+    .downloads-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .download-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(120deg, rgba(44, 29, 65, .92), rgba(20, 15, 29, .96)); }
+    .download-card h3 { margin: 0 0 8px; color: #e8d8ff; font-size: 17px; }
+    .download-card p { margin: 0; max-width: 700px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .download-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .download-meta span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; color: #d8c0ff; font-size: 10px; letter-spacing: .04em; }
+    .download-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: 0 0 auto; }
+    .download-note { margin: 13px 3px 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+
     .updates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .update { padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
     .update small { color: var(--purple); letter-spacing: .13em; font-size: 10px; text-transform: uppercase; }
@@ -104,7 +113,9 @@
       .hero { padding-top: 28px; }
       .hero-image { border-radius: 11px; }
       .cards, .updates { grid-template-columns: 1fr; }
-      .about-box { align-items: flex-start; flex-direction: column; }
+      .about-box, .download-card { align-items: flex-start; flex-direction: column; }
+      .download-actions { width: 100%; }
+      .download-actions .btn { flex: 1 1 auto; }
       section { padding-top: 52px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
@@ -118,6 +129,7 @@
         <a href="#features">Features</a>
         <a href="#project">Project</a>
         <a href="#updates">Updates</a>
+        <a href="#downloads">Downloads</a>
         <a class="nav-github" href="https://github.com/F1ldych/arwen-menu-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
@@ -158,6 +170,31 @@
       </div>
     </section>
 
+    <section id="downloads">
+      <div class="section-heading">
+        <h2>ARWEN DOWNLOADS</h2>
+        <p>Source file for use in your own Roblox Studio project.</p>
+      </div>
+      <div class="downloads-grid">
+        <article class="download-card">
+          <div>
+            <h3>ARWEN MENU V5.0</h3>
+            <p>Download the ModuleScript source. Place it in <strong>ReplicatedStorage</strong> in your own Roblox experience, then start it with your LocalScript loader in <strong>StarterPlayerScripts</strong>.</p>
+            <div class="download-meta">
+              <span>VERSION 5.0</span>
+              <span>LUA SOURCE</span>
+              <span>ROBLOX STUDIO</span>
+            </div>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn-primary" href="https://github.com/F1ldych/arwen-menu-site/raw/refs/heads/main/ArwenMenu.lua">Download .lua</a>
+            <a class="btn btn-secondary" href="https://github.com/F1ldych/arwen-menu-site/blob/main/ArwenMenu.lua" target="_blank" rel="noopener noreferrer">View source ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="download-note">For development and testing in your own Roblox experience. The downloaded file is a ModuleScript source, not a standalone external executor loader.</p>
+    </section>
+
     <section id="updates">
       <div class="section-heading"><h2>UPDATES & CHANGELOG</h2><p>Project development notes.</p></div>
       <div class="updates">
@@ -172,4 +209,3 @@
   </footer>
 </body>
 </html>
-
