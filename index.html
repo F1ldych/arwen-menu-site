@@ -4,124 +4,553 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ARWEN MENU</title>
+<meta name="theme-color" content="#100b19">
+<title>ARWEN — Official Website</title>
+<meta name="description" content="ARWEN - Roblox game development project.">
 
 <style>
+:root {
+    --bg: #100b19;
+    --panel: #1b1428;
+    --panel2: #241a35;
+    --purple: #a76bff;
+    --purple2: #7136c5;
+    --text: #f5efff;
+    --muted: #a89bb9;
+    --border: rgba(183,130,255,.2);
+}
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    margin: 0;
     min-height: 100vh;
-    background: #100e18;
-    color: #eee8f8;
-    font-family: Arial, sans-serif;
-    display: grid;
-    place-items: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 20%, #7136c533, transparent 35%),
+        radial-gradient(circle at 85% 70%, #9a46e522, transparent 35%),
+        linear-gradient(140deg, #100b19, #160f22 60%, #100b19);
+}
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #8d43e2;
+    filter: blur(130px);
+    opacity: .13;
+    z-index: -1;
+    animation: float 10s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.glow.one {
+    top: 5%;
+    left: -150px;
+}
+
+.glow.two {
+    right: -150px;
+    bottom: 5%;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    from { transform: translateY(-30px); }
+    to { transform: translateY(60px); }
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 .container {
-    width: min(90%, 520px);
-    padding: 35px;
-    background: #1c1828;
-    border: 1px solid #7543a9;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 0 35px #713caf30;
+    width: min(1120px, 90%);
+    margin: auto;
 }
 
-h1 {
-    color: #c18aff;
-    letter-spacing: 7px;
-    font-size: 38px;
+/* NAVBAR */
+
+.navbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
 }
 
-.version {
-    color: #a99bb8;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    font-size: 19px;
+}
+
+.logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #bd8aff, #6330b4);
+    box-shadow: 0 0 25px #9d5bff55;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    color: var(--muted);
     font-size: 13px;
 }
 
-.line {
-    height: 1px;
-    background: #49345e;
-    margin: 25px 0;
+.nav-links a:hover {
+    color: var(--purple);
 }
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 110px 15px 95px;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--border);
+    color: #c9a8ff;
+    background: #9a5ae918;
+    padding: 8px 15px;
+    border-radius: 40px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 26px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 105px);
+    letter-spacing: 13px;
+    font-weight: 900;
+    background: linear-gradient(100deg, #ffffff, #c59aff, #8750d8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 45px #a76bff22;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 20px auto 30px;
+    max-width: 550px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    padding: 14px 23px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .25s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, #ac70ff, #7136c5);
+    color: white;
+    box-shadow: 0 5px 25px #8345d744;
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    background: #ffffff08;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 65px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FEATURES */
 
 .features {
-    text-align: left;
-    line-height: 2.5;
-    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
 }
 
-.feature {
-    background: #292039;
-    padding: 8px 13px;
-    margin-bottom: 8px;
-    border-radius: 7px;
+.card {
+    padding: 25px 20px;
+    background: linear-gradient(145deg, #241a35, #191323);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .25s;
 }
 
-.status {
-    margin-top: 25px;
-    padding: 12px;
-    background: #292039;
-    border-radius: 8px;
-    color: #bd9ae8;
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a76bff88;
+    box-shadow: 0 12px 35px #00000030;
 }
+
+.icon {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #d7bcff;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* PROJECT */
+
+.project-box {
+    border: 1px solid var(--border);
+    background: linear-gradient(120deg, #281b3d, #191323);
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.project-box h3 {
+    margin-bottom: 10px;
+}
+
+.project-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.project-label {
+    color: #c9a8ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* UPDATES */
+
+.updates {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.update {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 11px;
+}
+
+.update small {
+    color: var(--purple);
+    letter-spacing: 1px;
+    font-size: 10px;
+}
+
+.update h3 {
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.update p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
 
 footer {
-    color: #82768f;
-    margin-top: 25px;
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    margin-top: 55px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--muted);
     font-size: 12px;
+}
+
+.footer-content strong {
+    color: #c59aff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .nav-links {
+        gap: 12px;
+        font-size: 11px;
+    }
+
+    .brand {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .hero {
+        padding: 75px 5px;
+    }
+
+    .hero h1 {
+        letter-spacing: 7px;
+    }
+
+    .features,
+    .updates {
+        grid-template-columns: 1fr;
+    }
+
+    .project-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div class="glow one"></div>
+<div class="glow two"></div>
+
 <div class="container">
 
-    <h1>ARWEN</h1>
+    <nav class="navbar">
+        <a href="#" class="brand">
+            <div class="logo">A</div>
+            ARWEN
+        </a>
 
-    <div class="version">
-        MENU V5.0 | OFFICIAL PROJECT PAGE
-    </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#project">Project</a>
+            <a href="#updates">Updates</a>
+            <a href="https://github.com/F1ldych/arwen-menu-site"
+               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+    </nav>
 
-    <div class="line"></div>
+    <header class="hero">
+        <div class="tag">ROBLOX DEVELOPMENT PROJECT</div>
 
-    <h2>Welcome to ARWEN</h2>
+        <h1>ARWEN</h1>
 
-    <p>
-        Personal Roblox game development project.
-    </p>
+        <p>
+            A personal Roblox development project.
+            Modern design, custom features and a complete
+            development menu.
+        </p>
 
-    <div class="features">
+        <div class="buttons">
+            <a class="btn btn-primary" href="#features">
+                EXPLORE FEATURES
+            </a>
 
-        <div class="feature">
-            🎯 AIMBOT – Aim Assist
+            <a class="btn btn-secondary"
+               href="https://github.com/F1ldych/arwen-menu-site"
+               target="_blank" rel="noopener noreferrer">
+                VIEW GITHUB ↗
+            </a>
+        </div>
+    </header>
+
+    <section id="features">
+
+        <div class="section-heading">
+            <h2>MENU FEATURES</h2>
+            <p>Explore the four main sections of ARWEN.</p>
         </div>
 
-        <div class="feature">
-            👁️ VISUAL – ESP and Radar
+        <div class="features">
+
+            <article class="card">
+                <div class="icon">🎯</div>
+                <h3>AIMBOT</h3>
+                <p>
+                    Aim Assist, target selection,
+                    FOV Circle, smoothness and
+                    customizable keybinds.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="icon">👁️</div>
+                <h3>VISUAL</h3>
+                <p>
+                    Player ESP, health, names,
+                    distance, Loot ESP and radar.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="icon">⚡</div>
+                <h3>MODS</h3>
+                <p>
+                    Movement settings, WalkSpeed,
+                    Jump Power and camera settings.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="icon">⚙️</div>
+                <h3>SETTING</h3>
+                <p>
+                    Menu keybind, transparency,
+                    size and configuration.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="project">
+
+        <div class="section-heading">
+            <h2>ABOUT THE PROJECT</h2>
+            <p>One project. Four main sections.</p>
         </div>
 
-        <div class="feature">
-            ⚡ MODS – Movement settings
+        <div class="project-box">
+            <div>
+                <h3>ARWEN MENU V5.0</h3>
+                <p>
+                    ARWEN is a custom menu project created
+                    for development and testing inside
+                    a personal Roblox game.
+                </p>
+            </div>
+
+            <div class="project-label">
+                CURRENT VERSION: V5.0
+            </div>
         </div>
 
-        <div class="feature">
-            ⚙️ SETTING – Menu configuration
+    </section>
+
+    <section id="updates">
+
+        <div class="section-heading">
+            <h2>UPDATES & CHANGELOG</h2>
+            <p>Project development history.</p>
         </div>
 
-    </div>
+        <div class="updates">
 
-    <div class="status">
-        PROJECT STATUS: ACTIVE
-    </div>
+            <article class="update">
+                <small>VERSION 5.0</small>
+                <h3>ARWEN MENU V5.0</h3>
+                <p>
+                    New menu structure with AIMBOT,
+                    VISUAL, MODS and SETTING.
+                    Added radar, player ESP and
+                    custom movement settings.
+                </p>
+            </article>
+
+            <article class="update">
+                <small>PROJECT INFRASTRUCTURE</small>
+                <h3>ModuleScript Loader</h3>
+                <p>
+                    ARWEN can now be launched
+                    through a separate LocalScript
+                    using a ModuleScript in
+                    ReplicatedStorage.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
 
     <footer>
-        ARWEN MENU © 2026
+        <div class="footer-content">
+            <div><strong>ARWEN</strong> — Roblox Development Project</div>
+            <div>© 2026 ARWEN PROJECT</div>
+        </div>
     </footer>
 
 </div>
