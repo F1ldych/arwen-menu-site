@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100b19">
-  <meta name="description" content="ARWEN — Roblox game development project.">
-  <title>ARWEN — Official Project</title>
+  <meta name="description" content="ARWEN V6.0 — Roblox game development project and ModuleScript source.">
+  <title>ARWEN V6.0 — Official Project</title>
   <style>
     :root {
       color-scheme: dark;
@@ -87,25 +87,22 @@
     .about-box h3 { margin: 0 0 8px; }
     .about-box p { max-width: 690px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
     .version-pill { flex: 0 0 auto; padding: 9px 12px; border-radius: 100px; color: #d9c0ff; border: 1px solid var(--line); background: rgba(167, 107, 255, .08); font-size: 11px; letter-spacing: .08em; }
-    .downloads-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    .download-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(120deg, rgba(44, 29, 65, .92), rgba(20, 15, 29, .96)); }
-    .download-card h3 { margin: 0 0 8px; color: #e8d8ff; font-size: 17px; }
-    .download-card p { margin: 0; max-width: 700px; color: var(--muted); font-size: 13px; line-height: 1.8; }
-    .download-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
-    .download-meta span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; color: #d8c0ff; font-size: 10px; letter-spacing: .04em; }
-    .download-actions { display: flex; flex-wrap: wrap; gap: 10px; flex: 0 0 auto; }
-    .download-note { margin: 13px 3px 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
-    .loader-card { margin-top: 18px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(120deg, rgba(44, 29, 65, .92), rgba(20, 15, 29, .96)); }
-    .loader-code { display: block; overflow-x: auto; white-space: pre; margin: 15px 0; padding: 17px; border-radius: 10px; border: 1px solid var(--line); background: #0c0912; color: #dfc8ff; font: 12px/1.7 Consolas, Monaco, monospace; }
-    .loader-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .copy-status { color: #c9a7ff; font-size: 12px; min-height: 18px; }
-    .loader-warning { margin-top: 13px; color: var(--muted); font-size: 11px; line-height: 1.7; }
-
     .updates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .update { padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
     .update small { color: var(--purple); letter-spacing: .13em; font-size: 10px; text-transform: uppercase; }
     .update h3 { margin: 11px 0 8px; font-size: 15px; }
     .update p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .download-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 22px; padding: 26px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(44, 29, 65, .92), rgba(20, 15, 29, .96)); }
+    .download-panel h3 { margin: 0 0 9px; }
+    .download-panel p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .download-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .meta-chip { border: 1px solid var(--line); border-radius: 99px; padding: 6px 9px; color: #d8c2f7; font-size: 10px; }
+    .code-card { margin-top: 16px; padding: 18px; border-radius: 13px; border: 1px solid var(--line); background: rgba(15, 11, 23, .86); }
+    .code-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .code-card-top strong { color: #d8c2f7; font-size: 12px; letter-spacing: .08em; }
+    .copy-button { border: 1px solid var(--line); background: #2a1d3c; color: var(--text); border-radius: 7px; padding: 8px 11px; cursor: pointer; font-weight: 700; }
+    .code-card pre { overflow-x: auto; margin: 0; color: #e7d8ff; font-size: 12px; line-height: 1.7; white-space: pre; }
+    .note { margin-top: 12px; color: var(--muted); font-size: 11px; line-height: 1.7; }
     .footer { margin-top: 75px; padding: 25px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .footer strong { color: #c9a7ff; letter-spacing: .12em; }
@@ -118,10 +115,7 @@
       .hero { padding-top: 28px; }
       .hero-image { border-radius: 11px; }
       .cards, .updates { grid-template-columns: 1fr; }
-      .about-box, .download-card { align-items: flex-start; flex-direction: column; }
-      .download-actions { width: 100%; }
-      .download-actions .btn { flex: 1 1 auto; }
-      .loader-actions .btn { flex: 1 1 auto; }
+      .about-box { align-items: flex-start; flex-direction: column; }
       section { padding-top: 52px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
@@ -136,7 +130,6 @@
         <a href="#project">Project</a>
         <a href="#updates">Updates</a>
         <a href="#downloads">Downloads</a>
-        <a href="#loader">Loader</a>
         <a class="nav-github" href="https://github.com/F1ldych/arwen-menu-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
@@ -162,69 +155,55 @@
         <p>Four main sections of the ARWEN project.</p>
       </div>
       <div class="cards">
-        <article class="card"><div class="icon">🎯</div><h3>AIMBOT</h3><p>Local aim assist testing, target selection, FOV circle, smoothness and customizable keybinds.</p></article>
-        <article class="card"><div class="icon">👁️</div><h3>VISUAL</h3><p>Player visuals, names, health, distance, tagged loot highlighting and radar.</p></article>
-        <article class="card"><div class="icon">⚡</div><h3>MODS</h3><p>Movement and camera settings for controlled testing in the creator's own Roblox experience.</p></article>
-        <article class="card"><div class="icon">⚙️</div><h3>SETTING</h3><p>Menu keybind, transparency, size and interface configuration.</p></article>
+        <article class="card"><div class="icon">🎯</div><h3>AIMBOT</h3><p>Aim assistance for your own experience, target selection, Visible Check, Wall Check, FOV and keybinds.</p></article>
+        <article class="card"><div class="icon">👁️</div><h3>VISUAL</h3><p>Player ESP, Chams, names, health, distance, tagged loot and vehicle visuals, plus radar.</p></article>
+        <article class="card"><div class="icon">⚡</div><h3>MODS</h3><p>Player overview, vehicle discovery, movement and camera settings for creator-side testing.</p></article>
+        <article class="card"><div class="icon">⚙️</div><h3>SETTING</h3><p>Weapon configuration bridge, diagnostics, shot log, chat, theme and menu settings.</p></article>
       </div>
     </section>
 
     <section id="project">
       <div class="section-heading"><h2>ABOUT THE PROJECT</h2><p>A custom interface built for a personal Roblox experience.</p></div>
       <div class="about-box">
-        <div><h3>ARWEN MENU V5.0</h3><p>ARWEN is a creator-side development and testing menu. Features that depend on weapons, vehicles or inventory are added only when connected to the game's real systems.</p></div>
-        <div class="version-pill">CURRENT VERSION · V5.0</div>
+        <div><h3>ARWEN MENU V6.0</h3><p>ARWEN is a creator-side development and testing menu. Features that depend on weapons, vehicles or inventory are added only when connected to the game's real systems.</p></div>
+        <div class="version-pill">CURRENT VERSION · V6.0</div>
       </div>
     </section>
 
     <section id="downloads">
-      <div class="section-heading">
-        <h2>ARWEN DOWNLOADS</h2>
-        <p>Source file for use in your own Roblox Studio project.</p>
-      </div>
-      <div class="downloads-grid">
-        <article class="download-card">
-          <div>
-            <h3>ARWEN MENU V5.0</h3>
-            <p>Download the ModuleScript source. Place it in <strong>ReplicatedStorage</strong> in your own Roblox experience, then start it with your LocalScript loader in <strong>StarterPlayerScripts</strong>.</p>
-            <div class="download-meta">
-              <span>VERSION 5.0</span>
-              <span>LUA SOURCE</span>
-              <span>ROBLOX STUDIO</span>
-            </div>
+      <div class="section-heading"><h2>DOWNLOADS</h2><p>ARWEN source code and setup for your own Roblox experience.</p></div>
+      <div class="download-panel">
+        <div>
+          <h3>ARWEN MENU V6.0</h3>
+          <p>Current ModuleScript source for Roblox Studio. Place the code in a ModuleScript named <strong>ArwenMenu</strong> inside ReplicatedStorage, then start it with the LocalScript loader below.</p>
+          <div class="download-meta">
+            <span class="meta-chip">VERSION 6.0</span>
+            <span class="meta-chip">LUA SOURCE</span>
+            <span class="meta-chip">ROBLOX STUDIO</span>
           </div>
-          <div class="download-actions">
-            <a class="btn btn-primary" href="https://github.com/F1ldych/arwen-menu-site/raw/refs/heads/main/ArwenMenu.lua">Download .lua</a>
-            <a class="btn btn-secondary" href="https://github.com/F1ldych/arwen-menu-site/blob/main/ArwenMenu.lua" target="_blank" rel="noopener noreferrer">View source ↗</a>
-          </div>
-        </article>
-      </div>
-      <p class="download-note">For development and testing in your own Roblox experience. The downloaded file is a ModuleScript source, not a standalone external executor loader.</p>
-    </section>
-
-
-    <section id="loader">
-      <div class="section-heading">
-        <h2>EXTERNAL LOADER</h2>
-        <p>One-line launcher for the hosted ARWEN source.</p>
-      </div>
-      <div class="loader-card">
-        <h3>ARWEN MENU V5.0 · LOADSTRING</h3>
-        <p class="download-note">This is an external-executor style loader, not a Roblox Studio LocalScript. The hosted source currently returns a function, so the loader invokes it after loading.</p>
-        <pre class="loader-code"><code id="arwen-loader-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/F1ldych/arwen-menu-site/main/ArwenMenu.lua"))()()</code></pre>
-        <div class="loader-actions">
-          <button class="btn btn-primary" id="copy-arwen-loader" type="button">COPY LOADSTRING</button>
-          <a class="btn btn-secondary" href="https://raw.githubusercontent.com/F1ldych/arwen-menu-site/main/ArwenMenu.lua" target="_blank" rel="noopener noreferrer">View hosted source ↗</a>
-          <span class="copy-status" id="copy-arwen-status" aria-live="polite"></span>
         </div>
-        <p class="loader-warning">Use only in a game and environment you own or are authorized to test. External executors are not supported by Roblox; review the remote source before running it because the hosted file can change.</p>
+        <div class="actions" style="margin-top:0">
+          <a class="btn btn-primary" href="https://github.com/F1ldych/arwen-menu-site/blob/main/ArwenMenuV6.lua" target="_blank" rel="noopener noreferrer">OPEN V6 SOURCE ↗</a>
+          <a class="btn btn-secondary" href="https://raw.githubusercontent.com/F1ldych/arwen-menu-site/main/ArwenMenuV6.lua" target="_blank" rel="noopener noreferrer">VIEW RAW LUA ↗</a>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-card-top">
+          <strong>ROBLOX STUDIO · LOCAL SCRIPT LOADER</strong>
+          <button class="copy-button" type="button" id="copyLoader">COPY CODE</button>
+        </div>
+        <pre><code id="loaderCode">local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ArwenModule = ReplicatedStorage:WaitForChild("ArwenMenu")
+require(ArwenModule)()</code></pre>
+        <p class="note">This loader is for Roblox Studio in your own experience. First add the V6 source to a ModuleScript named ArwenMenu in ReplicatedStorage. This is not an external executor or loadstring loader.</p>
       </div>
     </section>
+
     <section id="updates">
       <div class="section-heading"><h2>UPDATES & CHANGELOG</h2><p>Project development notes.</p></div>
       <div class="updates">
-        <article class="update"><small>Version 5.0</small><h3>ARWEN MENU V5.0</h3><p>Four-tab interface with AIMBOT, VISUAL, MODS and SETTING, plus player ESP, radar, crosshair and movement settings.</p></article>
-        <article class="update"><small>Project infrastructure</small><h3>ModuleScript Loader</h3><p>Menu startup separated into a ModuleScript in ReplicatedStorage and a short LocalScript in StarterPlayerScripts.</p></article>
+        <article class="update"><small>Version 6.0</small><h3>ARWEN MENU V6.0</h3><p>New multi-section interface with AIMBOT, VISUALS, PLAYER, VEHICLE, WEAPON, DIAGNOSTICS, CHAT, THEME and SETTINGS. Includes Chams, visibility checks and expanded creator-side tools.</p></article>
+        <article class="update"><small>Project infrastructure</small><h3>V6 ModuleScript Loader</h3><p>V6 source is published separately. A short LocalScript in StarterPlayerScripts loads the ModuleScript from ReplicatedStorage.</p></article>
       </div>
     </section>
   </main>
@@ -232,24 +211,26 @@
   <footer class="footer">
     <div class="container footer-inner"><div><strong>ARWEN</strong> · Roblox Development Project</div><div>© 2026 ARWEN Project</div></div>
   </footer>
-
   <script>
-    (function () {
-      const copyButton = document.getElementById("copy-arwen-loader");
-      const codeElement = document.getElementById("arwen-loader-code");
-      const status = document.getElementById("copy-arwen-status");
-      if (!copyButton || !codeElement || !status) return;
-      copyButton.addEventListener("click", async function () {
-        const code = codeElement.textContent.trim();
+    const copyButton = document.getElementById("copyLoader");
+    const loaderCode = document.getElementById("loaderCode");
+    if (copyButton && loaderCode) {
+      copyButton.addEventListener("click", async () => {
+        const code = loaderCode.innerText;
         try {
           await navigator.clipboard.writeText(code);
-          status.textContent = "Copied to clipboard!";
-          copyButton.textContent = "COPIED ✓";
+          copyButton.textContent = "COPIED!";
+          setTimeout(() => copyButton.textContent = "COPY CODE", 1600);
         } catch (error) {
-          status.textContent = "Select the code and copy it with Ctrl+C.";
+          copyButton.textContent = "SELECT CODE MANUALLY";
+          const range = document.createRange();
+          range.selectNodeContents(loaderCode);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
         }
       });
-    })();
+    }
   </script>
 </body>
 </html>
