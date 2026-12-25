@@ -97,11 +97,6 @@
     .download-panel p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
     .download-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
     .meta-chip { border: 1px solid var(--line); border-radius: 99px; padding: 6px 9px; color: #d8c2f7; font-size: 10px; }
-    .code-card { margin-top: 16px; padding: 18px; border-radius: 13px; border: 1px solid var(--line); background: rgba(15, 11, 23, .86); }
-    .code-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .code-card-top strong { color: #d8c2f7; font-size: 12px; letter-spacing: .08em; }
-    .copy-button { border: 1px solid var(--line); background: #2a1d3c; color: var(--text); border-radius: 7px; padding: 8px 11px; cursor: pointer; font-weight: 700; }
-    .code-card pre { overflow-x: auto; margin: 0; color: #e7d8ff; font-size: 12px; line-height: 1.7; white-space: pre; }
     .note { margin-top: 12px; color: var(--muted); font-size: 11px; line-height: 1.7; }
     .footer { margin-top: 75px; padding: 25px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -129,7 +124,7 @@
         <a href="#features">Features</a>
         <a href="#project">Project</a>
         <a href="#updates">Updates</a>
-        <a href="#downloads">Downloads</a>
+        <a href="#script">Script</a>
         <a class="nav-github" href="https://github.com/F1ldych/arwen-menu-site" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
@@ -170,40 +165,33 @@
       </div>
     </section>
 
-    <section id="downloads">
-      <div class="section-heading"><h2>DOWNLOADS</h2><p>ARWEN source code and setup for your own Roblox experience.</p></div>
+    <section id="script">
+      <div class="section-heading">
+        <h2>ARWEN SCRIPT</h2>
+        <p>Download the launcher for your own Roblox Studio experience.</p>
+      </div>
       <div class="download-panel">
         <div>
-          <h3>ARWEN MENU V6.0</h3>
-          <p>Current ModuleScript source for Roblox Studio. Place the code in a ModuleScript named <strong>ArwenMenu</strong> inside ReplicatedStorage, then start it with the LocalScript loader below.</p>
+          <h3>ARWEN MENU V6.0 · SCRIPT</h3>
+          <p>Click the SCRIPT button to download <strong>ArwenLoader.lua</strong>. Place it as a LocalScript in <strong>StarterPlayer &gt; StarterPlayerScripts</strong>. The ModuleScript named <strong>ArwenMenu</strong> must be in <strong>ReplicatedStorage</strong>.</p>
           <div class="download-meta">
             <span class="meta-chip">VERSION 6.0</span>
-            <span class="meta-chip">LUA SOURCE</span>
+            <span class="meta-chip">LUA SCRIPT</span>
             <span class="meta-chip">ROBLOX STUDIO</span>
           </div>
         </div>
         <div class="actions" style="margin-top:0">
-          <a class="btn btn-primary" href="https://github.com/F1ldych/arwen-menu-site/blob/main/ArwenMenuV6.lua" target="_blank" rel="noopener noreferrer">OPEN V6 SOURCE ↗</a>
-          <a class="btn btn-secondary" href="https://raw.githubusercontent.com/F1ldych/arwen-menu-site/main/ArwenMenuV6.lua" target="_blank" rel="noopener noreferrer">VIEW RAW LUA ↗</a>
+          <a class="btn btn-primary" href="ArwenLoader.lua" download="ArwenLoader.lua">SCRIPT ↓</a>
         </div>
       </div>
-      <div class="code-card">
-        <div class="code-card-top">
-          <strong>ROBLOX STUDIO · LOCAL SCRIPT LOADER</strong>
-          <button class="copy-button" type="button" id="copyLoader">COPY CODE</button>
-        </div>
-        <pre><code id="loaderCode">local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local ArwenModule = ReplicatedStorage:WaitForChild("ArwenMenu")
-require(ArwenModule)()</code></pre>
-        <p class="note">This loader is for Roblox Studio in your own experience. First add the V6 source to a ModuleScript named ArwenMenu in ReplicatedStorage. This is not an external executor or loadstring loader.</p>
-      </div>
+      <p class="note">This is a standard LocalScript launcher for your own Roblox experience. It uses ModuleScript/require in Roblox Studio; it is not an external executor or loadstring script.</p>
     </section>
 
     <section id="updates">
       <div class="section-heading"><h2>UPDATES & CHANGELOG</h2><p>Project development notes.</p></div>
       <div class="updates">
         <article class="update"><small>Version 6.0</small><h3>ARWEN MENU V6.0</h3><p>New multi-section interface with AIMBOT, VISUALS, PLAYER, VEHICLE, WEAPON, DIAGNOSTICS, CHAT, THEME and SETTINGS. Includes Chams, visibility checks and expanded creator-side tools.</p></article>
-        <article class="update"><small>Project infrastructure</small><h3>V6 ModuleScript Loader</h3><p>V6 source is published separately. A short LocalScript in StarterPlayerScripts loads the ModuleScript from ReplicatedStorage.</p></article>
+        <article class="update"><small>Project infrastructure</small><h3>V6 ModuleScript Loader</h3><p>The SCRIPT section provides a downloadable LocalScript launcher for the ModuleScript in ReplicatedStorage.</p></article>
       </div>
     </section>
   </main>
@@ -211,26 +199,5 @@ require(ArwenModule)()</code></pre>
   <footer class="footer">
     <div class="container footer-inner"><div><strong>ARWEN</strong> · Roblox Development Project</div><div>© 2026 ARWEN Project</div></div>
   </footer>
-  <script>
-    const copyButton = document.getElementById("copyLoader");
-    const loaderCode = document.getElementById("loaderCode");
-    if (copyButton && loaderCode) {
-      copyButton.addEventListener("click", async () => {
-        const code = loaderCode.innerText;
-        try {
-          await navigator.clipboard.writeText(code);
-          copyButton.textContent = "COPIED!";
-          setTimeout(() => copyButton.textContent = "COPY CODE", 1600);
-        } catch (error) {
-          copyButton.textContent = "SELECT CODE MANUALLY";
-          const range = document.createRange();
-          range.selectNodeContents(loaderCode);
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-        }
-      });
-    }
-  </script>
 </body>
 </html>
